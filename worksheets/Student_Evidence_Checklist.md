@@ -9,4 +9,4 @@
 - [x] Video metadata and manipulated frame analysis documented
 - [x] Local hash-manifest integrity and C2PA trust distinction explained
 - [x] At least three limitations and two potential false positives discussed
-- [ x] Final PDF forensic report and GitHub repository with no sensitive data
+- [x]  Final PDF forensic report and GitHub repository with no sensitive data
