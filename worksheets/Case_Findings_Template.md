@@ -1,0 +1,32 @@
+# AICS-204 Case Findings Template
+
+- Student ID: YOUR_REAL_STUDENT_ID
+- Case ID: AICS204-CASE01
+- Date, time (WAT) and analyst: 2026-12-13 (15:50-16:46 EAT [UTC+3] / session log; WAT is UTC+1) — yawukal
+- Evidence source and authorization: Authorised ICDFA AICS-204 synthetic student forensic lab package (casefiles/) executed in Ubuntu 26.04 LTS WSL2 on DESKTOP-J8G1HID (kernel 6.18.33.2-microsoft-standard-WSL2, IP 172.18.72.135)
+- Original filename, hash, size:
+  - image_reference.png — SHA-256 746d8a6050aa4d0a9d7c7e8261fccef18e54e91b4406057ec3bd137bb84f4189, 17489 bytes
+  - image_edited.png — SHA-256 e5bde3b4868d9d9d0a527b472fda45b8bddc6a159860ea7da73ade6dc9954b41, 22443 bytes
+  - image_clean_recompressed.jpg — SHA-256 104822e55416a4c9a4d33a0c4a32a50810464f134b45cb167a27211043279424, 36272 bytes
+  - image_benign_adjustment.png — SHA-256 d1475eb4824d0246e215e2d96945c75c7908e89c983612e84f85058e845d1a52, 17258 bytes
+  - audio_reference.wav — SHA-256 d72ba7c99418eacd46100c64326498f0e2161d60f0ea9d9cb9b319823dfad162, 96044 bytes (16000 Hz, mono, 16-bit PCM, 48000 frames)
+  - audio_spliced.wav — SHA-256 48fe4613c9a6811b25a3eef73dda6f54e820eb698aff98616dd4bc11eaedb94f, 96044 bytes (16000 Hz, mono, 16-bit PCM, 48000 frames)
+  - video_reference.mp4 — SHA-256 2baa0764d43d5986db32ed5d9d41d3c90fb972210226450480af63fd31762ebe, 23360 bytes (H.264, 800x480, 6 fps, 6.0s, 36 frames)
+  - video_temporal_edit.mp4 — SHA-256 68a9d3d5852823f3726af9d61b6df01a3007bb090554160ec510003a487317a6, 23126 bytes (H.264, 800x480, 6 fps, 6.0s, 36 frames)
+- Acquisition and storage: Staged into WSL2 workspace /home/yawukal/aics204_work/AICS204/casefiles (.venv) with outputs isolated under results/ and a separate tamper test placed in /tmp/aics204_tamper_test/copy_test.png so casefiles/ stayed unmodified.
+- Preservation actions and tools: Generated 9-file SHA-256 baseline (hash_inventory.py, results/baseline_sha256.txt), verified integrity (provenance_check.py passed 9 records), switched APT mirror to https://mirrors.edge.kernel.org/ubuntu to install ffmpeg (8.0.1-3ubuntu2), ffprobe, and exiftool (13.50), generated SSH key SHA256:KEbYMVNjStrldOIc3W4ErOkXiZ2o9VBR8hWV4vXoSts for 127.0.0.1 port-forwarding verification, and ran image_triage.py, audio_triage.py, video_triage.py, validation_metrics.py, and unittest.
+- Hypothesis and alternative explanations: Tested whether query files differ from clean references due to controlled edits versus benign recompression, contrast/level shifts, slicing/timing alignment, or re-encoding/GOP differences. Differences do not prove generative AI or deepfake synthesis.
+- Examination steps and exact commands:
+  - python labtools/provenance_check.py
+  - python labtools/image_triage.py --reference casefiles/image_reference.png --query ... --output results/...
+  - python labtools/audio_triage.py --reference casefiles/audio_reference.wav --query casefiles/audio_spliced.wav
+  - ffprobe -v error -show_format -show_streams casefiles/video_reference.mp4
+  - python labtools/video_triage.py --reference casefiles/video_reference.mp4 --query casefiles/video_temporal_edit.mp4
+  - python labtools/validation_metrics.py --threshold 0.50 (plus 0.75 and 0.30) and python -m unittest discover -s tests -v
+- Observed metadata and artifacts: Images are 800x480 RGB (image_clean_recompressed.jpg includes JFIF tags). Audio files are 16000 Hz mono 16-bit (48000 frames). Video files are H.264 High profile (yuv420p), 800x480, 6/1 fps, 6.000000s (36 frames). Outputs saved under results/edited_triage/, results/recompressed_control/, results/contrast_control/, results/audio_metrics.json, results/video_metrics.json, results/provenance_check.json, results/threshold075.json, results/threshold030.json, and results/validation_metrics.json.
+- Reference comparison evidence: Image mean absolute pixel differences (0-255): 3.607 (image_edited.png), 1.3119 (image_clean_recompressed.jpg), 4.9614 (image_benign_adjustment.png). Audio RMS difference: 0.0 across 0.0-1.25s and 2.25-2.75s; non-zero at 1.5s (0.262043), 1.75s (0.292973 max), and 2.0s (0.154208). Video framemd5: 35 of 36 corresponding frames differed.
+- Synthetic media indicators and counter-indicators: Reference diffs appear in image_edited.png, the 1.5-2.0s audio window, and video_temporal_edit.mp4 while baseline hashes remained unchanged. Counter-indicators include higher pixel difference on image_benign_adjustment.png (4.9614) than image_edited.png (3.607), absence of cryptographic C2PA provenance in local hash manifests, and synthetic-set validation metrics (n=12: threshold 0.30 gives recall 0.8333 and FPR 0.6667; threshold 0.50 gives precision/recall/accuracy 0.6667 and FPR 0.3333; threshold 0.75 gives precision 1.0, recall 0.3333, FPR 0.0, accuracy 0.6667).
+- Reliability and false-positive considerations: Local hash manifests verify byte integrity against a known list rather than cryptographic creator provenance (unlike signed C2PA manifests). Benign recompression or contrast changes can trigger false alarms on pixel metrics; re-encoding or timing shifts can alter audio/video comparisons; synthetic_detector_scores.csv uses 12 instructor-authored synthetic edit scores rather than a real-world deepfake detector.
+- Confidence level (with rationale): Medium confidence that the query files differ from the supplied clean references in this controlled lab, based on repeatable pixel, RMS, and framemd5 outputs, tempered by benign-control overlap and synthetic-score scope.
+- Conclusion: original, edited, inconclusive or insufficient evidence: edited (relative to the supplied synthetic reference files in this lab).
+- Escalation and recommended verification: Obtain original unedited source captures or signed C2PA manifests where available, inspect full frame/metadata details, and combine technical triage with corroborating context.
