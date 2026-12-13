@@ -12,6 +12,18 @@ Laboratory exercises (Labs 0–4) were executed and verified in **Ubuntu 26.04 L
 
 Key-based authentication was configured using an Ed25519 keypair (`~/.ssh/id_ed25519_aics204`, fingerprint `SHA256:KEbYMVNjStrldOIc3W4ErOkXiZ2o9VBR8hWV4vXoSts`) over loopback (`127.0.0.1`), and local port forwarding (`19080:127.0.0.1:18080`) was tested against the loopback status endpoint and cleaned up after verification without exposing services to external networks.
 
+
+## Forensic Report
+
+The full forensic assessment report for Case ID **`AICS204-CASE01`** is located in the repository root directory as **`Forensic_Report`** (`/home/yawukal/aics204_work/AICS204/casefiles/Forensic_Report`).
+
+* **Location in repository:** `./Forensic_Report` (root directory of the repository)
+* **How to view from the terminal:**
+  ```bash
+  less Forensic_Report
+  # or inspect its size and line/word counts:
+  ls -lh Forensic_Report && wc -lw Forensic_Report
+
 ## Completed Lab Workflow & Verified Outputs
 
 The following scripts, tests, and worksheets were executed and verified under `/home/yawukal/aics204_work/AICS204/casefiles`:
