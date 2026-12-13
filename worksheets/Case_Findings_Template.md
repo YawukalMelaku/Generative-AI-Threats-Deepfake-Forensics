@@ -1,6 +1,6 @@
 # AICS-204 Case Findings Template
 
-- Student ID: YOUR_REAL_STUDENT_ID
+- Student ID: 2616774-2026
 - Case ID: AICS204-CASE01
 - Date, time (WAT) and analyst: 2026-12-13 (15:50-16:46 EAT [UTC+3] / session log; WAT is UTC+1) — yawukal
 - Evidence source and authorization: Authorised ICDFA AICS-204 synthetic student forensic lab package (casefiles/) executed in Ubuntu 26.04 LTS WSL2 on DESKTOP-J8G1HID (kernel 6.18.33.2-microsoft-standard-WSL2, IP 172.18.72.135)
