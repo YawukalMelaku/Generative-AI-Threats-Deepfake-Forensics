@@ -15,7 +15,7 @@ Key-based authentication was configured using an Ed25519 keypair (`~/.ssh/id_ed2
 
 ## Forensic Report
 
-The full forensic assessment report for Case ID **`AICS204-CASE01`** is located in the repository root directory as **`Forensic_Report`** (`/home/yawukal/aics204_work/AICS204/casefiles/Forensic_Report`).
+The full forensic assessment report for Case ID **`AICS204-CASE01`** is located in the repository root directory as **`Forensic_Report`** .
 
 * **Location in repository:** `./Forensic_Report` (root directory of the repository)
 * **How to view from the terminal:**
